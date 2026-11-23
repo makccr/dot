@@ -68,7 +68,7 @@ nnoremap <Right> :vertical resize -2<CR>
 
 "Color Settings
 set background=dark
-colorscheme vim-material
+colorscheme gruvbox
 let g:material_style='oceanic'
 
 set t_Co=256

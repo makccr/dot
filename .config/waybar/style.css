@@ -9,25 +9,25 @@
 
 window#waybar {
     background: rgba(0,0,0,.7); 
-    color: #e5e9f0;
+    color: #ebdbb2;
 }
 
 tooltip {
-  background: #4c566a;
-  border: 1px solid #81a1c1;
+  background: #282828;
+  border: 1px solid #98971a;
 }
 tooltip label {
-    color: #e5e9f0;
+    color: #ebdbb2;
 }
 
 #workspaces button {
     padding-right: .5rem;
     background: transparent;
-    color: #e5e9f0;
+    color: #ebdbb2;
 }
 
 #workspaces button.active {
-    color: #329ca9;
+    color: #98971a;
 }
 
 #workspaces {
@@ -44,12 +44,12 @@ tooltip label {
 }
 
 #battery.charging {
-    color: #e5e9f0;
+    color: #ebdbb2;
     font-style: italic; 
 }
 
 #battery.warning:not(.charging) {
-    color: #bf6168;
+    color: #cc241d;
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
