@@ -103,8 +103,9 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(9410e088)", "rgba(10cee011)"}, angle = 45 },
-            inactive_border = "rgba(59595933)",
+--            active_border   = { colors = {"rgba(a89984ff)", "rgba(fbf1c7ff)"}, angle = 45 },
+            active_border   = { colors = {"rgba(fbf1c7aa)", "rgba(a8998499)"}, angle = 45 },
+            inactive_border = "rgba(fbf1c750)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -295,7 +296,7 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 -- hyprshot
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
 -- Wallpaper Changin' Scripy-thang
-hl.bind  (mainMod .. " + C", hl.dsp.exec_cmd("~/.scripts/wallpaper/landscape.sh"))
+hl.bind  (mainMod .. " + C", hl.dsp.exec_cmd("~/.scripts/wallpaper/animals.sh"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
