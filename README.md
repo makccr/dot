@@ -12,7 +12,7 @@ These are my dot files. I primarily use [Arch](https://www.archlinux.org), or, i
 2. My [Zsh](https://www.zsh.org/) configuration.
 3. My window manager configuration, primarily [Hyprland](https://hypr.land/) these days; but I have used [BSPWM](https://github.com/baskerville/bspwm), [DWM](https://dwm.suckless.org/) and [Awesome WM](https://awesomewm.org/) extensively in the past, and those configurations are also contained here.
 4. My [Alacritty](https://github.com/alacritty/alacritty) configuration, as well as a few back up terminals. 
-5. My status bar configuration. With the switch to [Wayalnd](https://wayland.freedesktop.org/), my status bar of choice has become [Waybar](https://github.com/Alexays/Waybar), but I also have an extensive amount of [Polybar](https://polybar.github.io/) configuration available in these files as well.
+5. My status bar configuration. With the switch to [Wayalnd](https://wayland.freedesktop.org/), my status bar of choice has become [Waybar](https://github.com/Alexays/Waybar), but I also have an extensive amount of [Polybar](https://polybar.github.io/) configurations available in these files as well.
 
 ![Screenshot](images/desktop.jpg)
 ![Screenshot](images/desktop-b.jpg)
@@ -47,3 +47,6 @@ ln -sf ~/Documents/dot/.xbindkeysrc .
 ```bash
 ./~/Documents/.scripts/setup.sh
 ```
+
+#### `/etc` Configs
+Increasingly, I find myself wanting to save configs that are located in `/etc`. Great examples of this are the configuration for [`ly`](https://github.com/fairyglade/ly), my login manager of choice & `/etc/fonts/` where I store all of my system fonts. Unfortunately `/etc` also stores some confidential system data, so I can't just drop it into a public facing repo and share it with the world. My solution has been to create a separate repository almost identical in structure and implementation to this one, and self-host it on a private git server.
