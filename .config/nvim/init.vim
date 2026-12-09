@@ -4,7 +4,7 @@ Plug 'ctrlpvim/ctrlp.vim' | Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'vim-scripts/fountain.vim' | Plug 'tpope/vim-markdown' | Plug 'ap/vim-css-color'
 Plug 'morhetz/gruvbox'
 Plug 'makccr/hepburn'
-Plug 'hzchirs/vim-material'
+Plug 'mfussenegger/nvim-lint'
 call plug#end()
 
 "General Settings
@@ -68,7 +68,7 @@ nnoremap <Right> :vertical resize -2<CR>
 
 "Color Settings
 set background=dark
-colorscheme gruvbox
+colorscheme hepburn
 let g:material_style='oceanic'
 
 set t_Co=256
@@ -102,3 +102,30 @@ autocmd! User GoyoLeave nested call <SID>goyo_leave()
 "autocmd BufReadPost * call StartWordCountSession()
 
 set mouse=c
+
+"Vale Settings
+lua << EOF
+local lint = require("lint")
+
+lint.linters_by_ft = {
+    markdown = { "vale" },
+    text = { "vale" },
+}
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+    callback = function()
+        lint.try_lint()
+    end,
+})
+EOF
+
+" Diagnostic appearance
+lua << EOF
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
+})
+EOF
