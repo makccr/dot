@@ -297,6 +297,10 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
 -- Wallpaper Changin' Scripy-thang
 hl.bind  (mainMod .. " + C", hl.dsp.exec_cmd("~/.scripts/wallpaper/animals.sh"))
+-- Volume Controls
+hl.bind  ("F1", hl.dsp.exec_cmd("amixer set Master toggle"))
+hl.bind  ("F2", hl.dsp.exec_cmd("amixer set Master 5%-"))
+hl.bind  ("F3", hl.dsp.exec_cmd("amixer set Master 5%+"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
