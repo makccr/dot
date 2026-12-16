@@ -301,6 +301,9 @@ hl.bind  (mainMod .. " + C", hl.dsp.exec_cmd("~/.scripts/wallpaper/animals.sh"))
 hl.bind  ("F1", hl.dsp.exec_cmd("amixer set Master toggle"))
 hl.bind  ("F2", hl.dsp.exec_cmd("amixer set Master 5%-"))
 hl.bind  ("F3", hl.dsp.exec_cmd("amixer set Master 5%+"))
+--Brightness Control
+hl.bind  ("F8", hl.dsp.exec_cmd("brightnessctl -q set 5%-"))
+hl.bind  ("F9", hl.dsp.exec_cmd("brightnessctl -q set +5%"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
