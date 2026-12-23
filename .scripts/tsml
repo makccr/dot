@@ -1,11 +1,52 @@
 #!/usr/bin/env bash
 
-clear
-for (( ; ; ))
-do
-    echo -e "\e[1mCurrently Downloading:\e[0m"
-    echo -e "---------------------------------------"
-    transmission-remote -l
-    sleep $1
-    clear
+# Adding default interval of 1 second
+INTERVAL="${1:-1}"
+
+# Error trapping for an argument that isn't an integer
+if ! [[ "$INTERVAL" =~ ^[0-9]+$ ]] || (( INTERVAL < 1 )); then
+    echo "Usage: ${0##*/} [interval in seconds]"
+    exit 1
+fi
+
+# Restoring cursor when exiting the script
+trap 'exit 0' INT TERM
+trap 'tput cnorm; tput rmcup' EXIT
+
+# Initialize display without cursor and proper screen buffer
+tput smcup
+tput civis
+
+# Running an initial terminal clear to elimate potential artifacts 
+tput clear
+
+#While loop to refresh the transmission list command
+while true; do
+
+    # Capture full output of transmission list command
+    OUTPUT=$(transmission-remote -l)
+
+    # Redraw screen
+    tput cup 0 0
+
+    printf '\033[1;36mCurrently Downloading:\033[0m\n'
+    printf '%s\n' '---------------------------------------'
+   
+    # Printing download status and highlighting completed downloads
+    while IFS= read -r line; do
+        if [[ "$line" == *"100%"* ]]; then
+            printf '\033[1;32m%s\033[0m\n' "$line"
+        else
+            printf '%s\n' "$line"
+        fi
+    done <<< "$OUTPUT"
+
+    printf '\n\033[90mRefreshing every %s seconds (Ctrl+C to exit)\033[0m\n' "$INTERVAL"
+
+    # Remove leftover text from previous refresh
+    tput ed
+    
+    # Applying sleep interval argument or default of 1 second
+    sleep "$INTERVAL"
+
 done
